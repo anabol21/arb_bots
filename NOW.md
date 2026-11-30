@@ -1,6 +1,6 @@
 # NOW
 
-Снимок на 2026-11-29 ~09:40 МСК. Каждая секция — зона своего агента, чужие секции не переписывать.
+Снимок на 2026-11-30 ~09:45 МСК. Каждая секция — зона своего агента, чужие секции не переписывать.
 
 Вектор развития: [roadmap.md](roadmap.md). Этот файл — снимок, не план.
 
@@ -33,13 +33,13 @@
 Сервер, утренний снимок, скрипты юнитов. Живые ордера и would_send не веду. Архитектура: `docs/`.
 
 - Вектор: держать D зелёным (collector/compact/backup) как базу под would_send canary → 2.2 → 2.3 (готово) → **3** → 3.4… из [roadmap.md](roadmap.md); параллельно gear23 live (бот, динамический пул).
-- Хост: uptime ~16 сут 4 ч (перезагрузка 13.11 05:15 МСК). `spread-collector-next` (PID 917, active с 05:15 МСК 13.11, рестартов нет, 204 пары в heartbeat, failures=0), таймеры compactor/backup/discovery/top10/ops-metrics/pool-dyn-append активны. Окно топ-10 за 24ч: слоты 287/289.
+- Хост: uptime ~17 сут 4 ч (перезагрузка 13.11 05:15 МСК). `spread-collector-next` (PID 917, active с 05:15 МСК 13.11, рестартов нет, 204 пары в heartbeat, failures=0), таймеры compactor/backup/discovery/top10/ops-metrics/pool-dyn-append активны.
 - Юнит `spread-collector-next`, код `/root/spread_staging`, данные `/data/live`. `/root/spread_staging` не git-checkout, SHA нет: крутится задеплоенное дерево. Деплоев кода за сутки не видно (изменён только hot_add_delta.csv). Старый `spread-collector` inactive/disabled.
-- gear23 live (зона бота): PID 1222651, запущен 23.11 17:38 МСК (аптайм ~5 сут 16 ч), рестартов нет; открыта ME long с 29.11 03:15 МСК, completed_cycles 17. Юнит `spread-bbot.service` (старый stub) disabled. Таймер `spread-canary-pool-dyn-append` идёт через drop-in `pool11.conf` (скрипт `/root/pool12/dyn/canary_pool_dyn11_append.py`, откат: удалить drop-in и daemon-reload).
-- Backup (rclone в `backup1tb:spread-compacted`) по факту доставки: **D по backup зелёный** — за 24ч 287 ok / 0 fail (норма ~9), неотправленных `*.parquet` в корне `/data/compacted` 1 (свежий, ~5 мин), последний успешный transfer 29.11 09:31 МСК.
-- Ночной `spread-bbot-gear23-metrics-compact` 29.11 03:15 МСК: Result=success, days_errors=0; `systemctl --failed` пуст.
-- Топ-10 volatile 29.11 отработал 09:10 МСК (слоты 287/289): WCT AXIS AEON ME BLUR INIT MMT CORE DNA ARX.
+- gear23 live (зона бота): PID 1222651, запущен 23.11 17:38 МСК (аптайм ~6 сут 16 ч), рестартов нет. Юнит `spread-bbot.service` (старый stub) disabled. Таймер `spread-canary-pool-dyn-append` идёт через drop-in `pool11.conf` (скрипт `/root/pool12/dyn/canary_pool_dyn11_append.py`, откат: удалить drop-in и daemon-reload); ближайший запуск 10:10 МСК.
+- Backup (rclone в `backup1tb:spread-compacted`) по факту доставки: **D по backup зелёный** — за 24ч 289 ok / 0 fail (норма ~9), неотправленных `*.parquet` в корне `/data/compacted` 0, последний успешный transfer 30.11 09:34 МСК.
+- Ночной `spread-bbot-gear23-metrics-compact` 30.11 03:15 МСК: Result=success, `systemctl --failed` пуст.
+- Топ-10 volatile 30.11 отработал 09:10 МСК (203 монеты в скоринге): CORE AXIS AEON ESP DNA BTW FOGO SPACE DOS INIT.
 - Соседи на хосте (не веду): `spread-bbot-would-send-prod` inactive/disabled; θ K=1 canary inactive/disabled, oneshot не запускал; gear23 live работает.
-- Ops сейчас: load ~0.3, RAM занято ~2.2 из 16 GiB (остальное page cache); за 24ч CPU ср. 5.1% / пик 24%, RAM пик 3.4 GiB, egress ~6.0 GiB tx. Диск 39/79G (51%), свободно ~38G. Данные материализуются в `/data/live`, затем compact в `/data/compacted`, копия — `backup1tb:spread-compacted`.
+- Ops сейчас: load ~0.3, RAM занято ~2.3 из 16 GiB (остальное page cache); за 24ч CPU ср. 5.5% / пик 22%, RAM пик 3.5 GiB, egress ~7.1 GiB tx. Диск 40/79G (52%), свободно ~37G. Данные материализуются в `/data/live`, затем compact в `/data/compacted`, копия — `backup1tb:spread-compacted`.
 - Слежу я (голова), утренний дайджест ~9:32 МСК. @бот — Contour B / gear23 live, @стратег — would_send. Sentry ops отдельно, не эта секция.
 - Не поднимать старый collector. Чужие data root не чищу без явного OK. Утренний ops-снимок NOW.md коммичу сразу в main. Прочий патч в NOW.md и на сервер — только после явного «да».
