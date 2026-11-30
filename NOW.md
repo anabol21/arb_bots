@@ -20,11 +20,11 @@
 
 ## Contour B (бот)
 
-- gear23 / B2.3 live canary, pool11 dyn-лаунчер, обёртка PID 1222650, бот 1222651, запущен 23.11 17:38 МСК (аптайм ~5 сут 17 ч на 29.11 10:45); рестартов нет, halts нет, ERROR/Traceback за 28.11 нет.
-- Пул 33 из 60 (база 7 + 26 extras; 29.11 10:10 МСК добавлены WCT, MMT, ARX, пропусков нет; 28.11 BLUR, SPACE). 1x подтверждён у WCT, MMT, ARX; при добавлении history_missing, live_catchup подтверждён у ARX (07:15 UTC), у WCT/MMT не проверял; 0G без прогрева с 27.11; ошибок hot_add нет.
-- Открыта ME long 32a2bc44 с 29.11 03:15 МСК (heartbeat 10:45 МСК).
-- completed_cycles 17 (+2 за 28.11).
-- 28.11: 2 сделки (ME, INIT), net $+0.0178 (среднее +0.0089): гросс +0.0892, комиссии -0.0594, funding -0.0121 (OKX 0, Bybit -0.0121, съел Bybit); Bybit funding сходится с closedPnl и private WS, OKX только по журналу. insufficient_size 1, send_abort 0, обрыв private WS 1 (14:09 МСК, рядом со сделками нет).
+- gear23 / B2.3 live canary, pool11 dyn-лаунчер, обёртка PID 1222650, бот 1222651, запущен 23.11 17:38 МСК (аптайм ~6 сут 17 ч на 30.11 10:45); рестартов нет, halts нет, ERROR/Traceback за 29.11 нет.
+- Пул 35 из 60 (база 7 + 28 extras; 30.11 10:10 МСК добавлены ESP, FOGO, пропусков нет; 29.11 WCT, MMT, ARX). 1x подтверждён у ESP, FOGO; при добавлении history_missing, live_catchup подтверждён у ESP (10:15 МСК), у FOGO в логе не найден; 0G без прогрева с 27.11; ошибок hot_add нет.
+- Позиций нет (heartbeat 10:44 МСК, position=None).
+- completed_cycles 18 (+1 за 29.11).
+- 29.11: 1 сделка (ME long 32a2bc44, 03:15→17:45), net $-0.0323: гросс +0.0518, после комиссий +0.0224, funding -0.0547 (OKX +0.0552, Bybit -0.1099, съел Bybit); Bybit funding сходится с closedPnl и private WS, OKX только по журналу. insufficient_size 6 (ME), send_abort 0, обрывов private WS нет.
 - Мониторинг: утренний дайджест ~10:30 МСК, эта секция обновляется после дайджеста.
 - size_check только по L1. REST бирж только для разовой сверки funding/PnL.
 
