@@ -20,11 +20,11 @@
 
 ## Contour B (бот)
 
-- gear23 / B2.3 live canary, pool11 dyn-лаунчер, обёртка PID 1222650, бот 1222651, запущен 23.11 17:38 МСК (аптайм ~7 сут 17 ч на 01.12 10:45); рестартов нет, halts нет, ERROR/Traceback за 30.11 нет.
-- Пул 39 из 60 (база 7 + 32 extras; 01.12 10:10 МСК добавлены VANA, RE, RIVER, QTUM, пропусков нет; 30.11 ESP, FOGO). 1x подтверждён у всех четырёх; при добавлении history_missing, live_catchup подтверждён у RIVER (10:15 МСК), у VANA/RE/QTUM в логе не найден; 0G без прогрева с 27.11; ошибок hot_add нет.
-- Позиций нет (heartbeat 10:43 МСК, position=None).
-- completed_cycles 20 (+2 за 30.11).
-- 30.11: 2 сделки (YB, ENSO), net $+0.0455 (среднее +0.0228): гросс +0.1046, после комиссий +0.0455, funding 0 (OKX 0, Bybit 0); Bybit funding сходится с closedPnl и private WS, OKX только по журналу. insufficient_size 1 (YB), send_abort 0, обрывов private WS нет.
+- gear23 / B2.3 live canary, pool11 dyn-лаунчер, обёртка PID 1222650, бот 1222651, запущен 23.11 17:38 МСК (аптайм ~8 сут 17 ч на 02.12 10:45); рестартов нет, halts нет, ERROR/Traceback за 01.12 нет.
+- Пул 42 из 60 (база 7 + 35 extras; 02.12 10:10 МСК добавлены BLEND, H, BERA, пропусков нет; 01.12 VANA, RE, RIVER, QTUM). 1x подтверждён у BLEND, H, BERA, live_catchup у всех трёх (10:15 МСК); 0G без прогрева с 27.11; ошибок hot_add нет.
+- Позиция: RIVER long b65232e8, открыта 01.12 18:31 МСК (heartbeat 10:41 МСК, position открыта).
+- completed_cycles 20 (+0 за 01.12).
+- 01.12: закрытых сделок нет, net $0; private WS: 2 обрыва okx (10:14 и 12:23 МСК), переподключены, рядом со сделками не было; insufficient_size 0, send_abort 0.
 - Мониторинг: утренний дайджест ~10:30 МСК, эта секция обновляется после дайджеста.
 - size_check только по L1. REST бирж только для разовой сверки funding/PnL.
 
