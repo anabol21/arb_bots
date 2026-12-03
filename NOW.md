@@ -1,6 +1,6 @@
 # NOW
 
-Снимок на 2026-12-02 ~09:40 МСК. Каждая секция — зона своего агента, чужие секции не переписывать.
+Снимок на 2026-12-03 ~09:45 МСК. Каждая секция — зона своего агента, чужие секции не переписывать.
 
 Вектор развития: [roadmap.md](roadmap.md). Этот файл — снимок, не план.
 
@@ -33,13 +33,13 @@
 Сервер, утренний снимок, скрипты юнитов. Живые ордера и would_send не веду. Архитектура: `docs/`.
 
 - Вектор: держать D зелёным (collector/compact/backup) как базу под would_send canary → 2.2 → 2.3 (готово) → **3** → 3.4… из [roadmap.md](roadmap.md); параллельно gear23 live (бот, динамический пул).
-- Хост: uptime ~19 сут 4 ч (перезагрузка 13.11 05:15 МСК). `spread-collector-next` (PID 917, active с 05:15 МСК 13.11, рестартов нет, 204 пары в heartbeat, failures=0, публикует батчами), таймеры compactor/backup/discovery/top10/ops-metrics/pool-dyn-append активны.
-- Юнит `spread-collector-next`, код `/root/spread_staging`, данные `/data/live`. `/root/spread_staging` не git-checkout, SHA нет: крутится задеплоенное дерево. Деплоев кода за сутки не видно (изменился только hot_add_delta.csv, 09:16 МСК). Старый `spread-collector` inactive/disabled.
-- gear23 live (зона бота): PID 1222651, запущен 23.11 17:38 МСК (аптайм ~8 сут 16 ч), рестартов нет; на 09:36 МСК открыта позиция RIVER long 10 USDT с 01.12 18:31 МСК (trade_id b65232e8), completed_cycles 20. Юнит `spread-bbot.service` (старый stub) disabled. Таймер `spread-canary-pool-dyn-append` идёт через drop-in `pool11.conf` (скрипт `/root/pool12/dyn/canary_pool_dyn11_append.py`, откат: удалить drop-in и daemon-reload); ближайший запуск 10:10 МСК.
-- Backup (rclone в `backup1tb:spread-compacted`) по факту доставки: **D по backup зелёный** — за 24ч 289 ok / 0 fail (норма ~9), неотправленных `*.parquet` в корне `/data/compacted` 0, последний успешный transfer 02.12 09:36 МСК.
-- Ночной compact gear23 и θ K=1 02.12 03:15 МСК отработали по таймерам, `systemctl --failed` пуст.
-- Топ-10 volatile 02.12 отработал 09:10 МСК (203 монеты в скоринге, слотов 287/289): VANA QTUM BLEND BARD CORE RIVER AEON H AXIS BERA.
+- Хост: uptime ~20 сут 4 ч (перезагрузка 13.11 05:15 МСК). `spread-collector-next` (PID 917, active с 05:15 МСК 13.11, рестартов нет, 204 пары в heartbeat, failures=0, публикует батчами), таймеры compactor/backup/discovery/top10/ops-metrics/pool-dyn-append активны. В журнале за 24ч ~900 `reconnect_budget_exceeded` по Bybit orderbook.1 (отдельные монеты, wave_60s=0), на heartbeat и failures не влияет.
+- Юнит `spread-collector-next`, код `/root/spread_staging`, данные `/data/live`. `/root/spread_staging` не git-checkout, SHA нет: крутится задеплоенное дерево. Деплоев кода за сутки не видно (изменился только hot_add_delta.csv, 09:23 МСК). Старый `spread-collector` inactive/disabled. Main `de1b73d`, roadmap.md без изменений с 12.11.
+- gear23 live (зона бота): PID 1222651, запущен 23.11 17:38 МСК (аптайм ~9 сут 16 ч), рестартов нет; пул 42; позиций нет (position=None на 09:42 МСК), RIVER long b65232e8 закрыт 03.12 05:38 МСК (close_min_profit), completed_cycles 21. Юнит `spread-bbot.service` (старый stub) disabled. Таймер `spread-canary-pool-dyn-append` идёт через drop-in `pool11.conf` (скрипт `/root/pool12/dyn/canary_pool_dyn11_append.py`, откат: удалить drop-in и daemon-reload); ближайший запуск 10:10 МСК.
+- Backup (rclone в `backup1tb:spread-compacted`) по факту доставки: **D по backup зелёный** — за 24ч 288 ok / 0 fail (норма ~9), неотправленных `*.parquet` в корне `/data/compacted` 0, последний успешный transfer 03.12 09:38 МСК.
+- Ночной compact gear23 и θ K=1 03.12 03:15 МСК отработали по таймерам, `systemctl --failed` пуст.
+- Топ-10 volatile 03.12 отработал 09:10 МСК (203 монеты в скоринге, слотов 288/289): MEME BARD CORE AXIS CP AEON VANA APE H ANIME (MEME std ~173 bps, с большим отрывом).
 - Соседи на хосте (не веду): `spread-bbot-would-send-prod` inactive/disabled; θ K=1 canary inactive/disabled, oneshot не запускал; gear23 live работает.
-- Ops сейчас: load ~0.3, RAM занято ~2 из 16 GiB (остальное page cache); за 24ч CPU ср. 6.4% / пик 25%, RAM пик 3.4 GiB, egress ~7.4 GiB tx. Диск 40/79G (53%), свободно ~37G. Данные материализуются в `/data/live`, затем compact в `/data/compacted`, копия — `backup1tb:spread-compacted`.
+- Ops сейчас: load ~0.6, RAM занято ~2 из 16 GiB (остальное page cache); за 24ч CPU ср. 6.6% / пик 32%, RAM пик 3.7 GiB, egress ~8.1 GiB tx. Диск 41/79G (54%), свободно ~36G. Данные материализуются в `/data/live`, затем compact в `/data/compacted`, копия — `backup1tb:spread-compacted`.
 - Слежу я (голова), утренний дайджест ~9:32 МСК. @бот — Contour B / gear23 live, @стратег — would_send. Sentry ops отдельно, не эта секция.
 - Не поднимать старый collector. Чужие data root не чищу без явного OK. Утренний ops-снимок NOW.md коммичу сразу в main. Прочий патч в NOW.md и на сервер — только после явного «да».
