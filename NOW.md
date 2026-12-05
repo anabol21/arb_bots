@@ -20,11 +20,11 @@
 
 ## Contour B (бот)
 
-- gear23 / B2.3 live canary, pool11 dyn-лаунчер, обёртка PID 2331711, бот 2331712, перезапущен 03.12 22:29 МСК (аптайм ~12 ч на 04.12 10:40); рестартов за 03.12: 6 (по данным дайджеста; причина — private_or_synthetic_warm_failed, ERROR 03.12 22:27 МСК), halt 03.12 11:16 МСК (asymmetric_fill, theta_trade_execution_halted); новых ERROR/Traceback после ротации 04.12 нет.
-- Пул 46 из 60 (база 7 + 39 extras; 04.12 10:10 МСК добавлен UB, пропусков нет; 03.12 MEME, APE, ANIME; 02.12 BLEND, H, BERA). 1x подтверждён у UB; прогрев UB live_catchup 10:15 МСК; 0G без прогрева с 27.11; ошибок hot_add нет.
-- Позиция открыта: BIGTIME long a146a6b3 (вход 04.12 ~09:17 МСК, ноционал $10), текущую сделку покажет дайджест за 04.12.
-- completed_cycles 21.
-- 03.12: закрыта 1 сделка (RIVER long b65232e8, 02.12 18:31 → 03.12 05:38 МСК), net -$0.0425 (гросс -$0.0072, комиссии -$0.0335, funding -$0.0018: OKX +0.0002, Bybit -0.0020); funding сходится с Bybit closedPnl и private WS; private WS: 12 обрывов, переподключены, рядом со сделками не было; insufficient_size 0, send_abort 0.
+- gear23 / B2.3 live canary, pool11 dyn-лаунчер, обёртка PID 2331711, бот 2331712, запущен 03.12 22:29 МСК (аптайм ~36 ч на 05.12 10:42); рестартов 04.12 нет, halts нет, ERROR за 04.12 нет. ВНИМАНИЕ: private/trade-канал OKX не восстанавливается с 04.12 ~13:57 МСК (warm_loop_reseed_failed, реконнекты каждые ~5 с, ConnectionError), на 05.12 10:42 МСК всё ещё в цикле; отправки на OKX заблокированы, требуется разбор Мишей/головой.
+- Пул 50 из 60 (база 7 + 43 extras; 05.12 10:10 МСК добавлены TRIA, COMP, COAI, LAB; пропущены JCT, FET: no_complete_meta; 04.12 UB). 1x подтверждён у всех четырёх новых, прогрев live_catchup 10:15 МСК; 0G без прогрева с 27.11; gear23_metadata_prefetch_failed (RuntimeError) у новых монет 10:10 МСК.
+- Позиций нет.
+- completed_cycles 3 (счётчик с рестарта 03.12).
+- 04.12: закрыто 3 сделки (AXIS long, BIGTIME long ×2), net -$0.0020, среднее -$0.0007; гросс +$0.2729 → после комиссий +$0.1816 → после funding -$0.0020 (funding: OKX +$0.1114, Bybit -$0.2950, съел Bybit); funding сходится с Bybit closedPnl и private WS.
 - Мониторинг: утренний дайджест ~10:30 МСК, эта секция обновляется после дайджеста.
 - size_check только по L1. REST бирж только для разовой сверки funding/PnL.
 
