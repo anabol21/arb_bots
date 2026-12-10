@@ -1,6 +1,6 @@
 # NOW
 
-Снимок на 2026-12-09 ~09:40 МСК. Каждая секция — зона своего агента, чужие секции не переписывать.
+Снимок на 2026-12-10 ~09:40 МСК. Каждая секция — зона своего агента, чужие секции не переписывать.
 
 Вектор развития: [roadmap.md](roadmap.md). Этот файл — снимок, не план.
 
@@ -32,11 +32,11 @@
 
 Сервер, утренний снимок, скрипты юнитов. Живые ордера и would_send не веду. Архитектура: `docs/`.
 
-- Вектор: держать D зелёным (collector/compact/backup) как базу под would_send canary → 2.2 → 2.3 (готово) → **3** → 3.4… из [roadmap.md](roadmap.md); параллельно gear23 live (бот, динамический пул).
-- Хост: uptime 26 сут (перезагрузка 13.11 05:15 МСК), load ~0.3–0.5, диск 47/79G (63%, свободно ~29G), RAM used ~3.0G. `spread-collector-next` (PID 917, active с 05:15 МСК 13.11, рестартов нет, 205 пар в heartbeat, failures=0, rejected=0, MemCur ~2.1G). Таймеры compactor/backup/discovery/top10/ops-metrics/pool-dyn-append активны. Ops за 24ч: CPU host ср. ~9% / пик ~27%, RAM used ср. ~3.4 GiB / пик ~4.2 GiB, egress (tx) ~8.4 GiB.
-- В журнале collector за 24ч `reconnect_budget_exceeded` 2483 записи (вчера 920): Bybit orderbook.1 — 2006, OKX books5 — 477. Всплески днём 08.12 (09–10, 12, 16–17 МСК); с ~18:00 МСК 08.12 до утра 09.12 записей нет. На heartbeat и failures не влияет.
-- Юнит `spread-collector-next`, код `/root/spread_staging`, данные `/data/live`. `/root/spread_staging` не git-checkout, SHA нет. Деплоев кода и рестартов за сутки не видно (обновился только `hot_add_delta.csv`, 09.12 09:28 МСК). Старый `spread-collector` inactive/disabled. Main `4b10890`, roadmap.md без изменений с 12.11.
+- Вектор: держать D зелёным (collector/compact/backup) как базу под would_send canary → 2.2 → 2.3 (готово) → **3** → 3.4… из [roadmap.md](roadmap.md).
+- Хост: uptime 27 сут (перезагрузка 13.11 05:15 МСК), load ~0.3–0.5, диск 47/79G (62%, свободно ~30G), RAM used ~1.0G (кэш ~13G). `spread-collector-next` (PID 917, active с 05:15 МСК 13.11, рестартов нет, 205 пар в heartbeat, failures=0, rejected=0, MemCur ~2.6G). Таймеры compactor/backup/discovery/top10/ops-metrics/pool-dyn-append активны. Ops за 24ч: CPU host ср. ~7% / пик ~25%, RAM used ср. ~2.2 GiB / пик ~3.7 GiB, egress (tx) ~7.0 GiB.
+- В журнале collector за 24ч `reconnect_budget_exceeded` 688 записей (вчера 2483): Bybit — 490, OKX — 198. На heartbeat и failures не влияет.
+- Юнит `spread-collector-next`, код `/root/spread_staging` (не git-checkout, SHA нет), данные `/data/live`. Деплоев кода и рестартов за сутки не видно (обновился только `hot_add_delta.csv`, 10.12 09:33 МСК). Старый `spread-collector` inactive/disabled. Main `9641f9c`, roadmap.md без изменений.
 - would_send-prod inactive/disabled. θ K=1 canary inactive/disabled.
-- gear23 live (зона бота): процесс вне systemd, PID 2331712 (`python -m app.bot`), запущен 03.12 22:29 МСК (аптайм ~5 сут 11 ч), рестартов с тех пор нет; код `/root/b-private-b-exp/response-manager-code/gear23-b2.3-...`. Сервис `spread-canary-pool-dyn-append` идёт через drop-in `pool11.conf`; ближайший запуск 10:10 МСК. В логе бота на 09.12 09:37 МСК всё ещё `warm_loop_disconnect exchange=okx channel=private`.
-- Backup (rclone в `backup1tb:spread-compacted`) по факту доставки: **D по backup зелёный** — за 24ч 288 ok / 0 fail (норма ~9). Неотправленных `*.parquet` в корне `/data/compacted` 1 (свежий, <1 мин). Последний успешный transfer 09.12 09:32 МСК, backlog 0.
-- `systemctl --failed` пуст. Ops PNG на хосте (`ops_digest_24h.png`) от 26.11, не обновлялся. Топ-10 (rolling 24ч до 09:10 МСК, 203 монеты в скоринге, слотов 287/289): AXIS CP NMR KAT AEON BLEND CORE AZTEC EDEN XDP (AXIS std ~46 bps).
+- gear23 live (зона бота): **процесса на хосте нет** — штатно остановлен 09.12 21:25 МСК (в логе `gear23_tasks_drained`, `warm_stopped`), после этого не запускался. Таймер `spread-canary-pool-dyn-append` (drop-in `pool11.conf`) активен, ближайший запуск 10:10 МСК.
+- Backup (rclone в `backup1tb:spread-compacted`) по факту доставки: **D по backup зелёный** — за 24ч 288 ok / 0 fail (норма ~9). Неотправленных `*.parquet` в корне `/data/compacted` 1 (свежий, <2 мин). Последний успешный transfer 10.12 ~09:36 МСК, backlog 0.
+- `systemctl --failed` пуст. Топ-10 (rolling 24ч до 09:10 МСК, 203 монеты в скоринге, слотов 287/288): KAT AXIS AEON KII CP XDP EDEN FET NMR WET (KAT std ~27 bps).
