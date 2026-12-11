@@ -1,6 +1,6 @@
 # NOW
 
-Снимок на 2026-12-10 ~09:40 МСК. Каждая секция — зона своего агента, чужие секции не переписывать.
+Снимок на 2026-12-11 ~09:40 МСК. Каждая секция — зона своего агента, чужие секции не переписывать.
 
 Вектор развития: [roadmap.md](roadmap.md). Этот файл — снимок, не план.
 
@@ -33,10 +33,10 @@
 Сервер, утренний снимок, скрипты юнитов. Живые ордера и would_send не веду. Архитектура: `docs/`.
 
 - Вектор: держать D зелёным (collector/compact/backup) как базу под would_send canary → 2.2 → 2.3 (готово) → **3** → 3.4… из [roadmap.md](roadmap.md).
-- Хост: uptime 27 сут (перезагрузка 13.11 05:15 МСК), load ~0.3–0.5, диск 47/79G (62%, свободно ~30G), RAM used ~1.0G (кэш ~13G). `spread-collector-next` (PID 917, active с 05:15 МСК 13.11, рестартов нет, 205 пар в heartbeat, failures=0, rejected=0, MemCur ~2.6G). Таймеры compactor/backup/discovery/top10/ops-metrics/pool-dyn-append активны. Ops за 24ч: CPU host ср. ~7% / пик ~25%, RAM used ср. ~2.2 GiB / пик ~3.7 GiB, egress (tx) ~7.0 GiB.
-- В журнале collector за 24ч `reconnect_budget_exceeded` 688 записей (вчера 2483): Bybit — 490, OKX — 198. На heartbeat и failures не влияет.
-- Юнит `spread-collector-next`, код `/root/spread_staging` (не git-checkout, SHA нет), данные `/data/live`. Деплоев кода и рестартов за сутки не видно (обновился только `hot_add_delta.csv`, 10.12 09:33 МСК). Старый `spread-collector` inactive/disabled. Main `9641f9c`, roadmap.md без изменений.
+- Хост: uptime 28 сут (перезагрузка 13.11 05:15 МСК), load ~0.2–0.3, диск 44/79G (58%, свободно ~32G; вчера 47/79G), RAM used ~1.0G (кэш ~12G). `spread-collector-next` (PID 917, active с 05:15 МСК 13.11, рестартов нет, 205 пар в heartbeat, failures=0, rejected=0, MemCur ~2.3G). Таймеры compactor/backup/discovery/top10/ops-metrics/pool-dyn-append активны. Ops за 24ч: CPU host ср. ~4% / пик ~22%, RAM used ср. ~1.4 GiB / пик ~2.2 GiB, egress (tx) ~6.8 GiB.
+- В журнале collector за 24ч `reconnect_budget_exceeded` 388 записей (вчера 688): Bybit — 202, OKX — 186. ERROR за 24ч — 47, все `hot_add_cap_hit` по STRN (extra=8, max_extra=8). На heartbeat и failures не влияет.
+- Юнит `spread-collector-next`, код `/root/spread_staging` (не git-checkout, SHA нет), данные `/data/live`. Деплоев кода и рестартов за сутки не видно (обновился только `hot_add_delta.csv`, 11.12 09:10 МСК). Старый `spread-collector` inactive/disabled. Main `61db899`, roadmap.md без изменений.
 - would_send-prod inactive/disabled. θ K=1 canary inactive/disabled.
-- gear23 live (зона бота): **процесса на хосте нет** — штатно остановлен 09.12 21:25 МСК (в логе `gear23_tasks_drained`, `warm_stopped`), после этого не запускался. Таймер `spread-canary-pool-dyn-append` (drop-in `pool11.conf`) активен, ближайший запуск 10:10 МСК.
-- Backup (rclone в `backup1tb:spread-compacted`) по факту доставки: **D по backup зелёный** — за 24ч 288 ok / 0 fail (норма ~9). Неотправленных `*.parquet` в корне `/data/compacted` 1 (свежий, <2 мин). Последний успешный transfer 10.12 ~09:36 МСК, backlog 0.
-- `systemctl --failed` пуст. Топ-10 (rolling 24ч до 09:10 МСК, 203 монеты в скоринге, слотов 287/288): KAT AXIS AEON KII CP XDP EDEN FET NMR WET (KAT std ~27 bps).
+- gear23 live (зона бота): **процесса на хосте нет** — остановлен 09.12 21:25 МСК (в логе `gear23_tasks_drained`, `warm_stopped`), после этого не запускался. Таймер `spread-canary-pool-dyn-append` (drop-in `pool11.conf`) активен, 10.12 10:10 МСК дописал WET (pool_total=57), ближайший запуск 11.12 10:10 МСК.
+- Backup (rclone в `backup1tb:spread-compacted`) по факту доставки: **D по backup зелёный** — за 24ч 289 ok / 0 fail (норма ~9). Неотправленных `*.parquet` в корне `/data/compacted` 0. Последний успешный transfer 11.12 ~09:34 МСК, backlog 0.
+- `systemctl --failed` пуст. Топ-10 (rolling 24ч до 09:10 МСК, 203 монеты в скоринге, слотов 287/289): AXIS AEON SAPIEN UMA CP AT XDP KII TRIA UB (AXIS std ~54 bps).
